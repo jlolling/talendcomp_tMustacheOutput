@@ -154,6 +154,30 @@ public class TestMustacheHelper {
 	}
 	
 	@Test
+	public void testCompileCachedTemplates() throws Exception {
+		MustacheHelper h = new MustacheHelper();
+		String[] templates = { "A:{{v}}", "B:{{v}}", "A:{{v}}" };
+		String[] expected = { "A:1", "B:1", "A:1" };
+		for (int i = 0; i < templates.length; i++) {
+			h.compileTemplate(templates[i], true);
+			h.newData();
+			h.setValue("v", 1, false);
+			assertEquals(expected[i], h.render());
+		}
+	}
+
+	@Test
+	public void testDateWithoutPattern() throws Exception {
+		MustacheHelper h = new MustacheHelper();
+		h.setDateFormat("date", null);
+		h.compileTemplate("{{{date}}}", true);
+		Date date = new SimpleDateFormat("yyyy-MM-dd").parse("2019-04-04");
+		h.newData();
+		h.setValue("date", date, false);
+		assertEquals(date.toString(), h.render());
+	}
+
+	@Test
 	public void testEmptyList() throws Exception {
 		MustacheHelper h = new MustacheHelper();
 		h.setNumberLocale("de_DE");
