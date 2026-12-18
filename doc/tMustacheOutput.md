@@ -66,7 +66,7 @@ The column *Input* names the kind of field:
 | Choose mode for the rendering | `OUTPUT_STRUCTURE` | List | yes | One document at the end of the flow | `ONE_DOCUMENT` (*One document at the end of the flow*) or `DOCUMENT_PER_INPUT_ROW` (*One document per input row*). See [How it works](#how-it-works). |
 | Name of the root list | `ROOT_NAME` | Java code (String) | yes | `"items"` | Only in mode *One document at the end of the flow*: the name of the list with all rows, used in the template as section `{{#items}} ... {{/items}}`. |
 | Name of the output column | `OUTPUT_COLUMN` | Column | yes | – | Only in mode *One document per input row*: the column of the output flow that gets the document. It should be a `String` column that is not part of the input schema. |
-| Locale for numbers | `NUMBER_LOCALE` | Java code (String) | yes | `"en_UK"` | Locale for the decimal separator and the grouping of numbers, as `language_COUNTRY` (`"de_DE"`, `"en_GB"`) or only the language (`"de"`). Empty means `en_US`. `en_UK` is no real locale (the country code is `GB`) but gives the English format. |
+| Locale for numbers | `NUMBER_LOCALE` | Java code (String) | yes | `"en_GB"` | Locale for the decimal separator and the grouping of numbers, as `language_COUNTRY` (`"de_DE"`, `"en_GB"`) or only the language (`"de"`). Empty means `en_US`. Up to version 1.4 the default was `"en_UK"`, which is no real locale (the country code is `GB`) but gives the same English format; jobs keep their stored value. |
 
 There are no advanced settings besides the release label.
 
