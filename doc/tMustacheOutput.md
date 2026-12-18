@@ -106,8 +106,8 @@ The main Mustache tags:
 
 | Tag | Meaning |
 |---|---|
-| `{{name}}` | value of the column `name`, **HTML escaped**: `&`, `<`, `>`, `"`, `'`, `=` and `` ` `` are written as HTML entities (`&amp;` ...). |
-| `{{{name}}}` or `{{& name}}` | value of the column `name`, **unchanged**. Use this for all formats that are not HTML (text, CSV, JSON, SQL, XML with own escaping). |
+| `{{name}}` | value of the column `name`, **HTML escaped**: `&`, `<`, `>`, `"`, `'`, `=` and `` ` `` are written as HTML entities (`&amp;` ...). This is the right tag for values in HTML documents: special characters in the data cannot break the page. |
+| `{{{name}}}` or `{{& name}}` | value of the column `name`, **unchanged**. Use this for columns that already contain HTML (for example a fragment rendered before), and for formats other than HTML (text, CSV, JSON, SQL). |
 | `{{#items}} ... {{/items}}` | in mode *one document*: repeats the content for every row of the root list. Inside, `{{name}}` is the value of the current row. |
 | `{{#name}} ... {{/name}}` | shows the content only if the value is not empty (every non-empty text, including `"false"`, counts as set). |
 | `{{^name}} ... {{/name}}` | shows the content only if the value is empty (`null` in a nullable column). |
@@ -206,5 +206,5 @@ Output:
 | `Found null value in not nullable column: <column>` | A `null` value in a column that is not nullable. Make the column nullable (then it is rendered as empty text) or fill the value before. |
 | `Mustache template cannot be null or empty` | The template expression is empty or `null` at runtime, for example an unset context variable. |
 | `Compile template: ... failed: ...` | Syntax error in the template, for example a section that is not closed (`{{#items}}` without `{{/items}}`). |
-| Characters like `&amp;` or `&lt;` in the result | `{{name}}` escapes HTML. Use `{{{name}}}`. |
+| Characters like `&amp;` or `&lt;` in a result that is not HTML, or HTML markup of a column shown as text | `{{name}}` escapes HTML. Use `{{{name}}}` for these columns. |
 | Compile error of the job near the template | The template expression is no valid Java: unescaped `"` inside the text, or a line break outside of the string literals. See [Templates](#templates). |
