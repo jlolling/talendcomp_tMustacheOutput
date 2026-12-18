@@ -34,7 +34,7 @@ public class MustacheHelper {
 	private String rootName = null;
 	private Map<String, SimpleDateFormat> mapDateFormat = new HashMap<>();
 	private Map<String, NumberFormat> mapNumberFormats = new HashMap<>();
-	private Map<Integer, Mustache> mustacheCache = new HashMap<>();
+	private Map<String, Mustache> mustacheCache = new HashMap<>();
 	private Locale numberLocal = Locale.getDefault();
 	private final ReflectionObjectHandler failIfDataColumnIsMissingReflectionObjectHelper = new ReflectionObjectHandler() {
         @Override
@@ -69,18 +69,27 @@ public class MustacheHelper {
 			}
 		}
 		try {
-			int hashCode = template.hashCode();
-			mustache = mustacheCache.get(hashCode);
+			mustache = mustacheCache.get(template);
 			if (mustache == null) {
 				mustache = mf.compile(new StringReader(template), "template");
+				mustacheCache.put(template, mustache);
 			}
 		} catch (Exception ex) {
 			throw new Exception("Error while compiling template: " + template + ". Failure: " + ex.getMessage(), ex);
 		}
 	}
 	
+	/**
+	 * Sets the format for a date column.
+	 * @param columnName the column
+	 * @param pattern the pattern of the schema column. Without pattern the date is rendered with Date.toString().
+	 */
 	public void setDateFormat(String columnName, String pattern) {
-		mapDateFormat.put(columnName, new SimpleDateFormat(pattern));
+		if (pattern == null || pattern.trim().isEmpty()) {
+			mapDateFormat.remove(columnName);
+		} else {
+			mapDateFormat.put(columnName, new SimpleDateFormat(pattern));
+		}
 	}
 	
     private static Locale createLocale(String localeName) {
