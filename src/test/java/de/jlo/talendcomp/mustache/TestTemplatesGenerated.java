@@ -235,6 +235,34 @@ public class TestTemplatesGenerated {
 	}
 
 	/**
+	 * Without output flow every row is rendered too, OUTPUT_DOCUMENT has the document of the last row.
+	 */
+	@Test
+	public void testDocumentPerRowWithoutOutputFlow() throws Exception {
+		String template = "\"Name: {{name}}\"";
+		MustacheJob job = createJob("DOCUMENT_PER_INPUT_ROW", template, inputSchema("\"dd-MM-yyyy\""), false);
+		List<Object[]> out = job.run(twoRows());
+		assertEquals(0, out.size());
+		assertEquals("Name: Lolling", job.getGlobalMap().get("tMustacheOutput_1_OUTPUT_DOCUMENT"));
+		assertEquals(2, job.getGlobalMap().get("tMustacheOutput_1_NB_LINE"));
+	}
+
+	/**
+	 * Strict mode also checks the rows without output flow, because they are rendered.
+	 */
+	@Test
+	public void testDocumentPerRowWithoutOutputFlowStrict() throws Exception {
+		String template = "\"Name: {{unknown_field}}\"";
+		MustacheJob job = createJob("DOCUMENT_PER_INPUT_ROW", template, inputSchema("\"dd-MM-yyyy\""), false);
+		try {
+			job.run(twoRows());
+			fail("unknown_field must fail in strict mode");
+		} catch (Exception e) {
+			assertTrue(e.getMessage(), e.getMessage().contains("unknown_field"));
+		}
+	}
+
+	/**
 	 * A template entered over several lines in the memo field: the line breaks belong to the template.
 	 */
 	@Test

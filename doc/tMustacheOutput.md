@@ -28,7 +28,7 @@ The component works in one of two modes:
 | Mode | Result |
 |---|---|
 | **One document at the end of the flow** | All rows are collected in a list, the *root list*. After the last row the template is rendered once. The document is in the return value `OUTPUT_DOCUMENT`. |
-| **One document per input row** | Every row is rendered at once. The document is written into a column of the output flow and into `OUTPUT_DOCUMENT`. |
+| **One document per input row** | Every row is rendered at once. The document is written into `OUTPUT_DOCUMENT` and, if an output flow is connected, into a column of the output flow. |
 
 The template is compiled once and kept for the next rows. A template that changes from row to row (for example from a column or a `globalMap` value) is compiled once per distinct text.
 
@@ -75,7 +75,7 @@ There are no advanced settings besides the release label.
 The schema is the input schema. The output flow is optional:
 
 - **Mode one document at the end of the flow:** without output flow the component is the end of the flow. With an output flow every input row is passed on: the columns with the same name are copied.
-- **Mode one document per input row:** the output flow carries the document in the column chosen as *Name of the output column*. All other columns with the same name as an input column are copied.
+- **Mode one document per input row:** the output flow carries the document in the column chosen as *Name of the output column*. All other columns with the same name as an input column are copied. Without output flow the rows are rendered as well (since version 1.5): the template is checked for every row and `OUTPUT_DOCUMENT` has the document of the last row.
 
 How the values are converted to text:
 
@@ -194,7 +194,7 @@ Output:
 
 - Only one input flow; the rows are flat. Nested lists (for example orders per customer) cannot be built from one flow. Render the inner part per row first and insert it with `{{{column}}}`.
 - In mode *one document* all rows are kept in memory until the end of the flow.
-- In mode *one document per input row* the document is only rendered if an output flow is connected.
+- In mode *one document per input row* without output flow only the document of the last row is kept (`OUTPUT_DOCUMENT`). Up to version 1.4 nothing was rendered in this case.
 - Partials (`{{> name}}`) are loaded by mustache.java from the class path or the working directory of the job, not from the component.
 - The thousands grouping is switched on by the column comment only, there is no setting for it.
 

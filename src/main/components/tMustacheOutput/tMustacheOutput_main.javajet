@@ -77,17 +77,22 @@
 	<%=cid%>.addDataToList();
 <%		} %>
 <%	} %>
-<%	if (outgoingConnName != null && incomingConnName != null) {
-		if ("DOCUMENT_PER_INPUT_ROW".equals(outputType)) { %>
+<%	boolean writeOutputColumn = outgoingConnName != null && outputField != null && outputField.trim().isEmpty() == false;
+	if (incomingConnName != null && "DOCUMENT_PER_INPUT_ROW".equals(outputType)) { %>
+	// render also without output flow, the document is available in OUTPUT_DOCUMENT
 	try {
-		<%=outgoingConnName%>.<%=outputField%> = <%=cid%>.render();
-		globalMap.put("<%=cid%>_OUTPUT_DOCUMENT", <%=outgoingConnName%>.<%=outputField%>);
+		String document_<%=cid%> = <%=cid%>.render();
+		globalMap.put("<%=cid%>_OUTPUT_DOCUMENT", document_<%=cid%>);
+<%		if (writeOutputColumn) { %>
+		<%=outgoingConnName%>.<%=outputField%> = document_<%=cid%>;
+<%		} %>
 	} catch (Throwable t) {
 		Exception ex = new Exception("Render template per record failed: " + t.getMessage(), t);
 		globalMap.put("<%=cid%>_ERROR_MESSAGE", ex.getMessage());
 		throw ex;
-	}		
-<%		} %>
+	}
+<%	} %>
+<%	if (outgoingConnName != null && incomingConnName != null) { %>
 <%		for (int i = 0; i < listColumnsIn.size(); i++) {
 			IMetadataColumn mcIn = listColumnsIn.get(i);
 			String columnNameIn = mcIn.getLabel(); 
