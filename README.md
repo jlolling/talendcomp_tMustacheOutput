@@ -8,7 +8,7 @@ Renders text documents (text, CSV, HTML, XML, JSON, SQL ...) from the rows of a 
 
 ## Compatibility
 
-The component works with Talend Studio and with [Talaxie](https://talaxie.github.io/), the open source alternative to Talend Studio.
+The component works with Talend Studio and with [Talaxie](https://talaxie.github.io/) ([talaxie.deilink.fr](https://talaxie.deilink.fr)), the open source alternative to Talend Studio.
 Since version 1.5 the component is built for Java 17 and therefore needs a Studio and job runtime with Java 17 (Talend 8 or Talaxie).
 
 Please download the component ONLY from the Releases section on the right side of this overview page.
